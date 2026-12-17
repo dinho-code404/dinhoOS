@@ -1,0 +1,33 @@
+id: jellyfin
+name: Jellyfin
+version: 12.4
+description: Free media server for movies, series, music and live TV with hardware transcoding support.
+category: media
+icon: film
+website: https://jellyfin.org
+maintainer: DinhoOS
+minDinhoOS: 1.0.0
+notes: >-
+  Place media inside the app data directory. Hardware transcoding requires the
+  appropriate device mapping, which the app store does not grant automatically.
+services:
+  - name: app
+    image: docker.io/jellyfin/jellyfin:12.4
+    restart: unless-stopped
+    ports:
+      - host: 30096
+        container: 8096
+    volumes:
+      - name: config
+        path: /config
+      - name: cache
+        path: /cache
+      - name: media
+        path: /media
+    env:
+      - name: TZ
+        default: UTC
+      - name: JELLYFIN_PublishedServerUrl
+        default: http://localhost:30096
+    memoryLimit: 4g
+    cpus: 4

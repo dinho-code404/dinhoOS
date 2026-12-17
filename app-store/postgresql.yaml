@@ -1,0 +1,41 @@
+id: postgresql
+name: PostgreSQL
+version: 17.6
+description: Production-grade relational database server for applications and development projects.
+category: databases
+icon: database
+website: https://www.postgresql.org
+maintainer: DinhoOS
+minDinhoOS: 1.0.0
+notes: >-
+  The published port is reachable from the LAN. Use strong credentials and
+  restrict access with the firewall when the database is not needed remotely.
+services:
+  - name: db
+    image: docker.io/library/postgres:17.6-trixie
+    restart: unless-stopped
+    ports:
+      - host: 30432
+        container: 5432
+    volumes:
+      - name: data
+        path: /var/lib/postgresql/data
+    env:
+      - name: POSTGRES_PASSWORD
+        description: Password for the postgres superuser
+        required: true
+        secret: true
+      - name: POSTGRES_USER
+        default: postgres
+      - name: POSTGRES_DB
+        default: postgres
+      - name: TZ
+        default: UTC
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      startPeriod: 30s
+    memoryLimit: 2g
+    cpus: 2

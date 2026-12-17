@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# ESXi-style appliance installer: pick a disk, confirm once, and let the
+# verified DinhoOS installer do the rest. No package-by-package choices.
+set -euo pipefail
+
+echo "DinhoOS Desktop - appliance installer"
+echo
+echo "Available disks:"
+lsblk -d -o NAME,SIZE,TYPE,MODEL 2>/dev/null || true
+echo
+
+read -rp "Target disk (e.g. /dev/sda): " disk
+if [[ ! -b "$disk" ]]; then
+  echo "Not a block device: $disk" >&2
+  exit 1
+fi
+
+echo
+echo "WARNING: ALL data on $disk will be erased."
+read -rp "Type ERASE to continue: " answer
+[[ "$answer" == "ERASE" ]] || { echo "Aborted."; exit 1; }
+
+key=/etc/dinhoos/admin.pub
+read -rp "SSH public key path [Enter for embedded build-host key]: " custom_key
+[[ -n "$custom_key" ]] && key="$custom_key"
+
+echo
+echo "Installing DinhoOS on $disk ..."
+exec /usr/local/bin/dinhoos-installer \
+  --disk "$disk" \
+  --ssh-key "$key" \
+  --yes

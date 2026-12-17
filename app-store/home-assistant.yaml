@@ -1,0 +1,27 @@
+id: home-assistant
+name: Home Assistant
+version: 2026.11.2
+description: Local home automation hub with dashboards and integrations for lights, sensors, climate and cameras.
+category: home
+icon: home
+website: https://www.home-assistant.io
+maintainer: DinhoOS
+minDinhoOS: 1.0.0
+notes: >-
+  Runs in bridge networking. Automatic discovery of some LAN devices needs
+  host networking, which the app store does not enable; add devices by IP.
+services:
+  - name: app
+    image: ghcr.io/home-assistant/home-assistant:2026.11.2
+    restart: unless-stopped
+    ports:
+      - host: 30123
+        container: 8123
+    volumes:
+      - name: config
+        path: /config
+    env:
+      - name: TZ
+        default: UTC
+    memoryLimit: 2g
+    cpus: 2

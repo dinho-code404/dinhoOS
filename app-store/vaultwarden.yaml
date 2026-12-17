@@ -1,0 +1,29 @@
+id: vaultwarden
+name: Vaultwarden
+version: 1.37.5
+description: Lightweight Bitwarden-compatible password manager server for personal and family vaults.
+category: security
+icon: vault
+website: https://github.com/dani-garcia/vaultwarden
+maintainer: DinhoOS
+minDinhoOS: 1.0.0
+notes: >-
+  Open the web vault over HTTPS through Caddy before creating an account.
+  Signups are enabled by default and can be disabled in the admin settings.
+services:
+  - name: app
+    image: docker.io/vaultwarden/server:1.37.5
+    restart: unless-stopped
+    ports:
+      - host: 30181
+        container: 80
+    volumes:
+      - name: data
+        path: /data
+    env:
+      - name: SIGNUPS_ALLOWED
+        default: "true"
+      - name: TZ
+        default: UTC
+    memoryLimit: 512m
+    cpus: 1

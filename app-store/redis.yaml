@@ -1,0 +1,40 @@
+id: redis
+name: Redis
+version: 8.8.4
+description: In-memory key-value store used for caching, queues and fast application state.
+category: databases
+icon: bolt
+website: https://redis.io
+maintainer: DinhoOS
+minDinhoOS: 1.0.0
+notes: >-
+  Authentication is enabled with the password you provide. The port is
+  published to the LAN; restrict it with the firewall where possible.
+services:
+  - name: cache
+    image: docker.io/library/redis:8.8.4-alpine
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --requirepass
+      - ${REDIS_PASSWORD}
+      - --appendonly
+      - "yes"
+    ports:
+      - host: 30379
+        container: 6379
+    volumes:
+      - name: data
+        path: /data
+    env:
+      - name: REDIS_PASSWORD
+        description: Password required by clients
+        required: true
+        secret: true
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    memoryLimit: 1g
+    cpus: 1

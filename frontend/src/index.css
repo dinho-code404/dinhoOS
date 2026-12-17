@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --d-bg: #080b10;
+  --d-panel: rgba(16, 23, 34, 0.8);
+  --d-border: rgba(31, 44, 61, 0.7);
+  --d-text: #e6edf5;
+  --d-dim: #94a3b8;
+  --d-accent: #3fbaeb;
+  --d-accent-2: #5865f2;
+  --d-accent-3: #f472b6;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 600px at 12% -10%, color-mix(in srgb, var(--d-accent) 12%, transparent), transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, color-mix(in srgb, var(--d-accent-2) 10%, transparent), transparent 50%),
+    var(--d-bg);
+  color: var(--d-text);
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--d-accent) 30%, transparent);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #263546 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #263546;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #33475f;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-lg border px-5 py-4;
+    background: var(--d-panel);
+    border-color: var(--d-border);
+  }
+
+  .panel-header {
+    @apply flex flex-wrap items-center justify-between gap-3 border-b py-4;
+    border-bottom-color: var(--d-border);
+  }
+
+  .label {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em];
+    color: var(--d-dim);
+  }
+
+  .input {
+    @apply w-full rounded-md px-3 py-2 text-sm outline-none transition;
+    background: var(--d-bg);
+    border: 1px solid var(--d-border);
+    color: var(--d-text);
+  }
+
+  .input::placeholder {
+    color: var(--d-dim);
+  }
+
+  .input:focus {
+    border-color: color-mix(in srgb, var(--d-accent) 70%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--d-accent) 20%, transparent);
+  }
+
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-md border px-3.5 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .btn-primary {
+    @apply btn;
+    border: 1px solid color-mix(in srgb, var(--d-accent) 40%, transparent);
+    background: color-mix(in srgb, var(--d-accent) 12%, transparent);
+    color: var(--d-accent);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--d-accent) 22%, transparent);
+    border-color: color-mix(in srgb, var(--d-accent) 60%, transparent);
+  }
+
+  .btn-ghost {
+    @apply btn;
+    border: 1px solid var(--d-border);
+    background: color-mix(in srgb, var(--d-accent-2) 8%, transparent);
+    color: var(--d-dim);
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--d-accent-2) 16%, transparent);
+    color: var(--d-text);
+    border-color: color-mix(in srgb, var(--d-accent-2) 50%, transparent);
+  }
+
+  .btn-danger {
+    @apply btn;
+    border: 1px solid color-mix(in srgb, #fb7185 30%, transparent);
+    background: color-mix(in srgb, #fb7185 10%, transparent);
+    color: #fda4af;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: color-mix(in srgb, #fb7185 20%, transparent);
+    border-color: color-mix(in srgb, #fb7185 50%, transparent);
+  }
+
+  .btn-icon {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-lg border;
+    border-color: var(--d-border);
+    background: color-mix(in srgb, var(--d-accent-2) 8%, transparent);
+    color: var(--d-dim);
+  }
+
+  .btn-icon:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--d-accent-2) 16%, transparent);
+    color: var(--d-text);
+    border-color: color-mix(in srgb, var(--d-accent-2) 50%, transparent);
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-wide;
+  }
+
+  .table-base {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .table-base thead th {
+    @apply border-b px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.1em];
+    border-bottom-color: var(--d-border);
+    color: var(--d-dim);
+  }
+
+  .table-base tbody td {
+    @apply border-b px-4 py-3 align-middle;
+    border-bottom-color: color-mix(in srgb, var(--d-border) 55%, transparent);
+  }
+
+  .table-base tbody tr:hover {
+    background: color-mix(in srgb, var(--d-accent-2) 6%, transparent);
+  }
+
+  .mono {
+    font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace;
+  }
+}

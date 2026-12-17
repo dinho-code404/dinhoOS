@@ -1,0 +1,22 @@
+[Unit]
+Description=DinhoOS privileged helper
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+ExecStart=/usr/local/bin/dinhoos-helper --socket /run/dinhoos/helper.sock
+RuntimeDirectory=dinhoos
+RuntimeDirectoryMode=0755
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/run/dinhoos /var/log/dinhoos /var/lib/dinhoos /etc/dinhoos /srv/dinhoos
+
+[Install]
+WantedBy=multi-user.target

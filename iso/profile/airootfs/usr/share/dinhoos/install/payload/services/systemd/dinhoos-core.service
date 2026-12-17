@@ -1,0 +1,22 @@
+[Unit]
+Description=DinhoOS Core API and dashboard
+After=network-online.target dinhoos-helper.service docker.service
+Wants=network-online.target
+Requires=dinhoos-helper.service
+
+[Service]
+Type=simple
+User=dinhoos
+Group=dinhoos
+SupplementaryGroups=docker
+ExecStart=/usr/local/bin/dinhoos-core --config /etc/dinhoos/core.yaml
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+ProtectHome=true
+PrivateTmp=true
+StateDirectory=dinhoos
+ReadWritePaths=/var/lib/dinhoos /var/log/dinhoos /srv/dinhoos /var/backups/dinhoos
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,43 @@
+id: pihole
+name: Pi-hole
+version: 2026.11.0
+description: Network-wide DNS sinkhole that blocks ads and trackers for every device on the local network.
+category: networking
+icon: dns
+website: https://pi-hole.net
+maintainer: DinhoOS
+minDinhoOS: 1.0.0
+notes: >-
+  Host port 53 must be free; stop systemd-resolved or another DNS server first.
+  Point LAN clients at this server for DNS after installation.
+services:
+  - name: app
+    image: docker.io/pihole/pihole:2026.11.0
+    restart: unless-stopped
+    ports:
+      - host: 53
+        container: 53
+      - host: 53
+        container: 53
+        protocol: udp
+      - host: 30053
+        container: 80
+    volumes:
+      - name: etc-pihole
+        path: /etc/pihole
+      - name: etc-dnsmasq
+        path: /etc/dnsmasq.d
+    env:
+      - name: FTLCONF_webserver_api_password
+        description: Password for the Pi-hole admin interface
+        required: true
+        secret: true
+      - name: FTLCONF_dns_listeningMode
+        default: all
+      - name: TZ
+        default: UTC
+    capAdd:
+      - NET_ADMIN
+      - NET_RAW
+    memoryLimit: 1g
+    cpus: 1

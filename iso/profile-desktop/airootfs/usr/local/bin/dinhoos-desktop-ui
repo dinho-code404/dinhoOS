@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Start the DinhoOS web installer and dashboard on the XFCE desktop.
+#
+# The live session runs as root (like the archiso live environment itself),
+# so the installer server started here can really partition and install.
+# The installed system is unaffected: its root account stays locked.
+set -euo pipefail
+
+payload=/usr/share/dinhoos/install/payload
+
+# Dashboard preview on :8080 (same React build as the payload).
+dinhoos-ui :8080 >/tmp/dinhoos-ui.log 2>&1 &
+
+# Web installer wizard (16 steps) + API on :8081. The wizard serves the
+# same built React UI from the payload and reads real hardware data.
+if [[ -x /usr/local/bin/dinhoos-installer && -d "$payload/web" ]]; then
+  /usr/local/bin/dinhoos-installer --web --web-addr 127.0.0.1:8081 \
+    --web-root "$payload/web" --payload "$payload" \
+    >/tmp/dinhoos-installer-web.log 2>&1 &
+  sleep 1
+  target=http://127.0.0.1:8081/install
+else
+  echo "web installer binary or payload web UI missing; falling back to dashboard" \
+    >/tmp/dinhoos-installer-web.log
+  target=http://127.0.0.1:8080/
+fi
+
+sleep 2
+exec chromium --no-sandbox --disable-dev-shm-usage --kiosk \
+  --user-data-dir="${HOME:-/root}/.cache/dinhoos-browser" \
+  "$target"

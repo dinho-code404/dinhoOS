@@ -1,0 +1,39 @@
+id: gitea
+name: Gitea
+version: 28.4.0
+description: Self-hosted Git service with repositories, issues, pull requests and CI integrations.
+category: development
+icon: git
+website: https://gitea.com
+maintainer: DinhoOS
+minDinhoOS: 1.0.0
+notes: >-
+  Configure the administrator account in the first-run wizard. Git over SSH is
+  published on host port 2222; the web interface is on port 30300.
+services:
+  - name: app
+    image: docker.io/gitea/gitea:28.4.0-rootless
+    restart: unless-stopped
+    ports:
+      - host: 30300
+        container: 3000
+      - host: 2222
+        container: 2222
+    volumes:
+      - name: data
+        path: /var/lib/gitea
+      - name: config
+        path: /etc/gitea
+    env:
+      - name: GITEA__server__DOMAIN
+        default: localhost
+      - name: GITEA__server__ROOT_URL
+        default: http://localhost:30300/
+      - name: GITEA__server__SSH_PORT
+        default: "2222"
+      - name: GITEA__database__DB_TYPE
+        default: sqlite3
+      - name: TZ
+        default: UTC
+    memoryLimit: 1g
+    cpus: 2

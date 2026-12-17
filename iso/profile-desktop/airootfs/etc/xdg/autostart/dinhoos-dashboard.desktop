@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=DinhoOS Dashboard
+Comment=Local dashboard served from the installation payload
+Exec=/usr/local/bin/dinhoos-desktop-ui
+X-GNOME-Autostart-enabled=true

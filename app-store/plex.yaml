@@ -1,0 +1,34 @@
+id: plex
+name: Plex Media Server
+version: 1.43.5
+description: Organise and stream personal movies, shows, music and photos across devices with a polished interface.
+category: media
+icon: play
+website: https://www.plex.tv
+maintainer: DinhoOS
+minDinhoOS: 1.0.0
+notes: >-
+  Claim the server with a Plex account on first run. Place media inside the
+  app data directory; the library path inside the container is /media.
+services:
+  - name: app
+    image: docker.io/plexinc/pms-docker:1.43.5.11079-b3b13e506
+    restart: unless-stopped
+    ports:
+      - host: 32400
+        container: 32400
+    volumes:
+      - name: config
+        path: /config
+      - name: transcode
+        path: /transcode
+      - name: media
+        path: /media
+    env:
+      - name: TZ
+        default: UTC
+      - name: PLEX_CLAIM
+        description: Optional setup token from plex.tv/claim
+        secret: true
+    memoryLimit: 4g
+    cpus: 4

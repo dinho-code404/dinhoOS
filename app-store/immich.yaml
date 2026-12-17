@@ -1,0 +1,88 @@
+id: immich
+name: Immich
+version: 3.4.1
+description: High-performance photo and video library with mobile upload, face recognition and timeline browsing.
+category: photos
+icon: photos
+website: https://immich.app
+maintainer: DinhoOS
+minDinhoOS: 1.0.0
+notes: >-
+  Includes a vector-enabled PostgreSQL and Redis instance. The database
+  password is generated during installation and stored in the app directory.
+services:
+  - name: server
+    image: ghcr.io/immich-app/immich-server:v3.4.1
+    restart: unless-stopped
+    ports:
+      - host: 30281
+        container: 2283
+    volumes:
+      - name: upload
+        path: /usr/src/app/upload
+    env:
+      - name: DB_HOSTNAME
+        default: database
+      - name: DB_USERNAME
+        default: immich
+      - name: DB_PASSWORD
+        generate: password
+        secret: true
+      - name: DB_DATABASE_NAME
+        default: immich
+      - name: REDIS_HOSTNAME
+        default: redis
+      - name: IMMICH_MACHINE_LEARNING_URL
+        default: http://machine-learning:3003
+      - name: TZ
+        default: UTC
+    dependsOn:
+      - database
+      - redis
+    memoryLimit: 4g
+    cpus: 4
+  - name: machine-learning
+    image: ghcr.io/immich-app/immich-machine-learning:v3.4.1
+    restart: unless-stopped
+    volumes:
+      - name: model-cache
+        path: /cache
+    env:
+      - name: TZ
+        default: UTC
+    memoryLimit: 8g
+    cpus: 4
+  - name: database
+    image: ghcr.io/immich-app/postgres:17-vectorchord0.4.1-pgvector0.8.0-pgvectors0.3.0
+    restart: unless-stopped
+    volumes:
+      - name: postgres
+        path: /var/lib/postgresql/data
+    env:
+      - name: POSTGRES_USER
+        default: immich
+      - name: POSTGRES_PASSWORD
+        generate: password
+        secret: true
+      - name: POSTGRES_DB
+        default: immich
+      - name: TZ
+        default: UTC
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      startPeriod: 60s
+    memoryLimit: 2g
+  - name: redis
+    image: docker.io/library/redis:8.8.4-alpine
+    restart: unless-stopped
+    volumes:
+      - name: redis
+        path: /data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 5s
+      retries: 5

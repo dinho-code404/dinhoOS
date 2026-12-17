@@ -1,0 +1,17 @@
+#!/usr/sbin/nft -f
+# DinhoOS baseline firewall (example). The dashboard can report nftables state,
+# but automated firewall editing is intentionally not enabled yet.
+
+table inet dinhoos {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		ct state established,related accept
+		iifname "lo" accept
+		ip protocol icmp accept
+		ip6 nexthdr icmpv6 accept
+		tcp dport { 22, 80, 443 } accept
+	}
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+	}
+}

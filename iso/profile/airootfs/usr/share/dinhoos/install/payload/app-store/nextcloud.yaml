@@ -1,0 +1,37 @@
+id: nextcloud
+name: Nextcloud
+version: 32.0.15
+description: Self-hosted file sync and collaboration platform with calendars, contacts and office integrations.
+category: files
+icon: cloud
+website: https://nextcloud.com
+maintainer: DinhoOS
+minDinhoOS: 1.0.0
+notes: >-
+  Set NEXTCLOUD_TRUSTED_DOMAINS to the hostname or LAN address clients use.
+  The first start can take a minute while the database is initialised.
+services:
+  - name: app
+    image: docker.io/library/nextcloud:32.0.15-apache
+    restart: unless-stopped
+    ports:
+      - host: 30080
+        container: 80
+    volumes:
+      - name: html
+        path: /var/www/html
+    env:
+      - name: NEXTCLOUD_ADMIN_USER
+        default: admin
+        description: Initial administrator username
+      - name: NEXTCLOUD_ADMIN_PASSWORD
+        description: Initial administrator password
+        required: true
+        secret: true
+      - name: NEXTCLOUD_TRUSTED_DOMAINS
+        default: localhost
+        description: Space separated hostnames accepted by Nextcloud
+      - name: TZ
+        default: UTC
+    memoryLimit: 2g
+    cpus: 2

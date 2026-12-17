@@ -1,0 +1,45 @@
+id: mariadb
+name: MariaDB
+version: 11.8.9
+description: Community-developed MySQL-compatible database server used by many self-hosted applications.
+category: databases
+icon: database
+website: https://mariadb.org
+maintainer: DinhoOS
+minDinhoOS: 1.0.0
+notes: >-
+  Creates an application database and user in addition to the root account.
+  The port is published to the LAN; restrict it with the firewall if unused.
+services:
+  - name: db
+    image: docker.io/library/mariadb:11.8.9
+    restart: unless-stopped
+    ports:
+      - host: 30306
+        container: 3306
+    volumes:
+      - name: data
+        path: /var/lib/mysql
+    env:
+      - name: MARIADB_ROOT_PASSWORD
+        description: Password for the database root account
+        required: true
+        secret: true
+      - name: MARIADB_DATABASE
+        default: appdb
+      - name: MARIADB_USER
+        default: appuser
+      - name: MARIADB_PASSWORD
+        description: Password for the application database user
+        required: true
+        secret: true
+      - name: TZ
+        default: UTC
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      startPeriod: 60s
+    memoryLimit: 2g
+    cpus: 2

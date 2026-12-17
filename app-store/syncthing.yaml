@@ -1,0 +1,32 @@
+id: syncthing
+name: Syncthing
+version: 2.1.7
+description: Continuous peer-to-peer file synchronisation between this server, laptops and phones.
+category: files
+icon: sync
+website: https://syncthing.net
+maintainer: DinhoOS
+minDinhoOS: 1.0.0
+notes: >-
+  The web interface and sync protocol are exposed on the LAN. Set a GUI
+  password during the first-run wizard.
+services:
+  - name: app
+    image: docker.io/syncthing/syncthing:2.1.7
+    restart: unless-stopped
+    ports:
+      - host: 30384
+        container: 8384
+      - host: 22000
+        container: 22000
+      - host: 22000
+        container: 22000
+        protocol: udp
+    volumes:
+      - name: data
+        path: /var/syncthing
+    env:
+      - name: TZ
+        default: UTC
+    memoryLimit: 1g
+    cpus: 2

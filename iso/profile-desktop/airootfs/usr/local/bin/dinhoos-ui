@@ -1,0 +1,20 @@
+#!/usr/bin/env sh
+# Preview the bundled dashboard design from the live ISO.
+#
+# This serves only the static frontend shipped in the installation payload.
+# The DinhoOS backend is not running in the live environment, so the preview
+# shows the login/design shell but cannot authenticate or read live data.
+# After installation the dashboard is served by Caddy at https://<host>/.
+#
+# Usage: dinhoos-ui [listen-address]   (default: :8080)
+set -eu
+
+root=/usr/share/dinhoos/install/payload/web
+listen="${1:-:8080}"
+
+if [ ! -f "$root/index.html" ]; then
+    echo "dashboard assets not found: $root/index.html" >&2
+    exit 1
+fi
+
+exec caddy file-server --root "$root" --listen "$listen"

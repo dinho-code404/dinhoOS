@@ -1,0 +1,39 @@
+# Local toolchains (project-local development dependencies)
+/.toolchain/
+
+# Build output
+/dist/*
+!/dist/.gitkeep
+/build/
+*.iso
+*.iso.sha256
+
+# Go
+/core/dinhoos-core
+/core/dinhoos-helper
+/installer/dinhoos-installer
+*.test
+coverage.out
+/coverage/
+
+# Frontend
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.vite/
+/frontend/coverage/
+/frontend/*.tsbuildinfo
+
+# Local runtime data / secrets
+/.devdata/
+/dev/
+*.log
+*.sqlite
+*.db
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*~

@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# Launch the DinhoOS installer from the live environment.
+# The installer verifies the payload checksums before modifying any disk.
+exec /usr/local/bin/dinhoos-installer "$@"

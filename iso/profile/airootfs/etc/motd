@@ -1,0 +1,31 @@
+DinhoOS 1.0.1 live environment
+
+The DinhoOS installer is available as:
+
+  dinhoos-installer --disk /dev/nvme0n1
+
+Inspect the plan without touching a disk first:
+
+  dinhoos-installer --disk /dev/nvme0n1 --plan
+
+Allow a whole disk to be erased only when you are certain:
+
+  dinhoos-installer --disk /dev/nvme0n1 --yes
+
+Payload: /usr/share/dinhoos/install/payload
+Docs:    /usr/share/doc/dinhoos
+
+Preview the bundled dashboard design:
+
+  dinhoos-ui              # serves the UI at http://<this-host>:8080
+
+Wi-Fi (NetworkManager):
+
+  rfkill unblock wifi
+  nmcli device wifi list
+  nmcli device wifi connect "SSID" password "PASSWORD"
+  ip -4 addr
+
+SSH into the live environment (key-only, from this build host):
+
+  ssh -i ~/.ssh/dinhoos_live_ed25519 root@<ip>

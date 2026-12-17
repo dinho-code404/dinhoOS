@@ -1,0 +1,28 @@
+{
+  "version": "1.1.1",
+  "files": {
+    "app-store/nextcloud.yaml": "f62a09d8a141bfb462ab63734022c4b86a6e21e07e0e0dff8b219cb3fd09f35e",
+    "bin/dinhoos-core": "d83031af3bc4df62585951bad386826e27db9b3795f9380242db79bded2f1cb1",
+    "bin/dinhoos-helper": "7a10f220b8d25428a345e5a8b39c8e73a076cd28e6f9e9a3c8a376fbd5c935ab",
+    "docs/architecture.md": "146a3a4e5d0e9d7fb733cce55b8ff2302e6237924a797286e9b36de02668e9ce",
+    "docs/desktop.md": "b1f74e24c03f101b2b25c3ef9eea120f0f7325fb5b770fac1af613e56a72d299",
+    "docs/install.md": "391ac8219b094a7645bbe09f61b477b35e47761a9c440d1c02b62c1e83ee9d82",
+    "docs/iso-build.md": "8846fb48e401b71c259f997e8edbeb6f9301403adf5db04cca6a343d7f46c075",
+    "docs/operations.md": "20efaa82757079f43e83efe32b7c466f29ec9ccbb8f318ad800e6661527b826e",
+    "docs/security.md": "0871cb10fe50bb3920eea3277676d9d4fab414efb292e9b5f6d2d0158e775924",
+    "docs/status.md": "a90c32bbd12fbb9871e72ae5d9d661d49fa8359c611e93e6f9cecb720926b30a",
+    "services/caddy/Caddyfile": "5e5b0fd149ea2bd70f3a3ff40fa23302bb0b2ab4e6ba68ad0ebe908fc161965b",
+    "services/docker/daemon.json": "e4cf5fd0f6f1b006c2bc3cde18103acfa8564494f0cbda96689303de979224ba",
+    "services/nftables/dinhoos.nft": "68933a143b10840c9919b8c4199dd024a586e6b9491c4d740e19c016603a856e",
+    "services/ssh/10-dinhoos.conf": "5845a675a5ef4758c700d68022534c363826086fa21efea836550c55a895b980",
+    "services/systemd/dinhoos-core.service": "dcadbbcefc0315ba6aeeef70e9ae25e4be2678146a258b9afac2c0acca7ba6a7",
+    "services/systemd/dinhoos-helper.service": "00e64df07efaba6ff664df6807462f43d6166a708b55c87474118ee16b92cdda",
+    "services/sysusers/dinhoos.conf": "3aec61d6b41221dcc1bc8e1c66e6abc7a9af740de1dc58f00c653f6dfd2598c9",
+    "services/tmpfiles/dinhoos.conf": "14590881b7a8d34e26c07456b027faabd485182244abcef2f6bf0b4dbe56fe4c",
+    "web/assets/index-BmU-x8Mq.css": "630ba0caf8175b19949edf4c916d1a6580097126d5aa656c7398456597239334",
+    "web/assets/index-CW57PRLL.js": "fb5efc1a6b487d61b8407f72c1c327ff3d45ac90de072d00867154f12b55e537",
+    "web/favicon.png": "02fa6b1b30198a33a6b1f50657110e834e5979e25a8f8a6eee9b8e40aa984230",
+    "web/favicon.svg": "c728d036b37f0056ac5c10ba3b8835c73ed86a8af26139ef2a3bb3fe9e2917a1",
+    "web/index.html": "97210489b128308212a5d4f478c671525c500e40ac74710afaa73beb142fafbc"
+  }
+}

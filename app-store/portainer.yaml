@@ -1,0 +1,29 @@
+id: portainer
+name: Portainer
+version: 2.45.3
+description: Web interface for managing Docker containers, images, volumes and stacks on this server.
+category: containers
+icon: container
+website: https://www.portainer.io
+maintainer: DinhoOS
+minDinhoOS: 1.0.0
+notes: >-
+  Portainer controls the Docker daemon and is therefore equivalent to root on
+  this host. Access is protected by the DinhoOS session and a strong admin
+  password chosen on first launch. The Docker socket is mounted read-only.
+services:
+  - name: app
+    image: docker.io/portainer/portainer-ce:2.45.3
+    restart: unless-stopped
+    ports:
+      - host: 30900
+        container: 9000
+    volumes:
+      - name: data
+        path: /data
+      - name: docker-socket
+        socket: docker
+        path: /var/run/docker.sock
+        readOnly: true
+    memoryLimit: 512m
+    cpus: 1
